@@ -53,21 +53,16 @@
         });
     });
 
-    // 顶部状态栏滚动交互感知 (scroll-down 隐退，scroll-up 浮出)
+    // 顶部状态栏滚动感知：下滑后收起为圆角胶囊
     (function() {
         const doc = document.documentElement;
-        let lastScrollY = window.scrollY;
         let ticking = false;
         const updateScroll = function() {
             ticking = false;
             const currentScrollY = window.scrollY;
-            if (Math.abs(currentScrollY - lastScrollY) > 8) {
-                if (currentScrollY > lastScrollY && currentScrollY > 100) {
-                    doc.dataset.scroll = "down";
-                } else {
-                    doc.dataset.scroll = "up";
-                }
-                lastScrollY = currentScrollY;
+            const next = currentScrollY > 80 ? "true" : "false";
+            if (doc.dataset.scrolled !== next) {
+                doc.dataset.scrolled = next;
             }
         };
         window.addEventListener("scroll", function() {
@@ -76,6 +71,7 @@
                 ticking = true;
             }
         }, { passive: true });
+        updateScroll();
     })();
 </script>
 

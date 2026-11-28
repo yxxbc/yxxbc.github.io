@@ -28,7 +28,8 @@
                 {{- else if hasPrefix site.Params.label.iconSVG "<svg" }}
                     {{ site.Params.label.iconSVG | safeHTML }}
                 {{- end -}}
-                {{- $label_text -}}
+                <span class="logo-text">{{- $label_text -}}</span>
+                <span class="logo-short">{{ site.Params.label.short | default "Black Cat" }}</span>
             </a>
             {{- end }}
 

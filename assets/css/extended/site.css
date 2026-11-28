@@ -273,16 +273,82 @@ code, pre, kbd, samp {
     transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s ease;
 }
 
-/* 滚动感知动效：向下滚动时轻柔隐退向上位移，向上滚动时浮出 */
-[data-scroll="down"] .header {
-    transform: translateY(-80px);
-    opacity: 0;
-    pointer-events: none;
+/* 滚动感知：下滑后收起为上浮的圆角胶囊（参考 api.shorin.xyz） */
+.header {
+    top: 14px;
+    transition: top 0.3s ease;
 }
 
-[data-scroll="up"] .header {
-    transform: translateY(0);
-    opacity: 1;
+[data-scrolled="true"] .header {
+    top: 8px;
+}
+
+.header-nav {
+    flex-wrap: nowrap;
+    column-gap: 14px;
+    line-height: 1.4;
+    min-height: 50px;
+    transition: max-width 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                min-height 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                border-radius 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                padding 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+[data-scrolled="true"] .header-nav {
+    max-width: 470px;
+    min-height: 40px;
+    padding: 4px 18px;
+    border-radius: 9999px;
+    box-shadow: 0 10px 34px rgba(30, 28, 25, 0.14);
+}
+
+[data-scrolled="true"] .logo a {
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+}
+
+[data-scrolled="true"] .menu li a {
+    font-size: 0.82rem;
+    padding: 4px 9px;
+}
+
+[data-scrolled="true"] .theme-toggle {
+    width: 28px;
+    height: 28px;
+}
+
+/* 防止导航在窄屏换行成两行，内容过长时省略 */
+.logo,
+.menu {
+    flex-wrap: nowrap;
+}
+
+.logo {
+    min-width: 0;
+}
+
+.logo a {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menu {
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.menu::-webkit-scrollbar {
+    display: none;
+}
+
+.logo a,
+.menu li a,
+.theme-toggle {
+    transition: all 0.34s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .header-nav {
@@ -849,6 +915,13 @@ pre[class*="language-"] {
         top: 8px;
         padding: 0 10px;
     }
+    [data-scrolled="true"] .header-nav {
+        max-width: calc(100vw - 20px);
+        padding: 4px 12px;
+    }
+    [data-scrolled="true"] .logo a {
+        font-size: 1rem;
+    }
     .header-nav {
         padding: 4px 12px;
         border-radius: var(--radius-sm);
@@ -871,5 +944,40 @@ pre[class*="language-"] {
     .timeline-link {
         flex-direction: column;
         gap: 4px;
+    }
+}
+
+/* 超窄屏：压缩导航，并把 Logo 缩成小标识 */
+.logo-short {
+    display: none;
+}
+
+@media (max-width: 380px) {
+    .header-nav {
+        column-gap: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    [data-scrolled="true"] .header-nav {
+        padding: 4px 10px;
+    }
+    .logo a,
+    [data-scrolled="true"] .logo a {
+        font-size: 0.85rem;
+    }
+    .logo-text {
+        display: none;
+    }
+    .logo-short {
+        display: inline;
+    }
+    .menu li a {
+        font-size: 0.74rem;
+        padding: 3px 6px;
+    }
+    .theme-toggle,
+    [data-scrolled="true"] .theme-toggle {
+        width: 24px;
+        height: 24px;
     }
 }
