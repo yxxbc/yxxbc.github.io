@@ -5,7 +5,7 @@ Welcome to the source code repository for [Black Cat's Blog]
 ## Tech Stack
 - **Framework**: [Hugo](https://gohugo.io/)
 - **Theme**: [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
-- **Deployment**: GitHub Pages & GitHub Actions
+- **Deployment**: Cloudflare Workers (`yxxbc.bid`, local `./deploy.sh`) & GitHub Pages
 
 ## Features
 - **Article-first**: The homepage lists recent articles directly.
