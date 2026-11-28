@@ -976,7 +976,8 @@ pre[class*="language-"] {
         gap: 2px;
         overflow-x: auto;
     }
-    .menu li a {
+    .menu li a,
+    [data-scrolled="true"] .menu li a {
         padding: 4px 7px;
         font-size: 0.8rem;
         white-space: nowrap;
@@ -994,6 +995,11 @@ pre[class*="language-"] {
     }
     .timeline-title {
         max-width: 100%;
+    }
+    /* 返回顶部按钮上移，避免压住页脚文案 */
+    .top-link {
+        right: 1rem;
+        bottom: 5.4rem;
     }
 }
 
@@ -1154,6 +1160,111 @@ pre[class*="language-"] {
 }
 
 /* ==========================================================================
+   文章底部版权许可卡片
+   ========================================================================== */
+
+.license-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 2.4rem 0 0.5rem;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--entry);
+    color: var(--secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.license-badge {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--theme);
+    color: var(--secondary);
+    font-family: var(--font-mono);
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.license-badge-top {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.license-badge-bottom {
+    font-size: 0.42rem;
+    letter-spacing: 0.02em;
+}
+
+.license-body {
+    min-width: 0;
+}
+
+.license-body p {
+    margin: 0;
+}
+
+.license-title {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.license-title a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent-soft);
+}
+
+.license-title a:hover {
+    color: var(--accent-hover);
+    border-bottom-color: var(--accent);
+}
+
+.license-desc {
+    margin-top: 3px !important;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.license-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px !important;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--secondary);
+}
+
+.license-meta .license-author {
+    color: var(--content);
+}
+
+.license-meta .license-link {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.license-meta .license-link:hover {
+    color: var(--accent);
+}
+
+.license-meta .license-sep {
+    opacity: 0.5;
+}
+
+/* ==========================================================================
    更新日志页：时间线样式的标题节点
    ========================================================================== */
 
@@ -1197,4 +1308,15 @@ pre[class*="language-"] {
 
 [data-page="changelog"] .post-content li {
     margin: 0.45rem 0;
+}
+
+@media (max-width: 720px) {
+    .license-card {
+        gap: 12px;
+        padding: 14px;
+    }
+    .license-badge {
+        width: 40px;
+        height: 40px;
+    }
 }

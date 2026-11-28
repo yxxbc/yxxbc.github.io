@@ -22,6 +22,7 @@ layout: changelog
 - **社交**：首页名片新增哔哩哔哩入口。
 - **页脚**：新增本站运行时长计时。
 - **文章**：发布《DownVid 突破 1.7k Star》。
+- **版权**：文章底部新增许可协议卡片（CC BY-NC-SA 4.0），可在 `hugo.yaml` 的 `params.license` 调整。
 
 ## 2026-09-28
 

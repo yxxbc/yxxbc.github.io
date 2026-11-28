@@ -1,0 +1,27 @@
+{{- /* 文章底部版权许可卡片：可在 hugo.yaml 的 params.license 中配置，单篇可用 hideLicense: true 关闭 */ -}}
+{{- $lic := site.Params.license -}}
+{{- if and $lic (not $lic.disable) (not (.Param "hideLicense")) -}}
+{{- $name := $lic.name | default "CC BY-NC-SA 4.0" -}}
+{{- $url := $lic.url | default "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" -}}
+{{- $note := $lic.note | default "转载请注明作者与原文链接，未经许可不得用于商业用途。" -}}
+{{- $author := $lic.author | default (site.Params.profileMode.title | default site.Title) -}}
+<aside class="license-card" aria-label="版权许可协议">
+    <div class="license-badge" aria-hidden="true">
+        <span class="license-badge-top">CC</span>
+        <span class="license-badge-bottom">BY-NC-SA</span>
+    </div>
+    <div class="license-body">
+        <p class="license-title">
+            本文采用 <a href="{{ $url }}" target="_blank" rel="noopener noreferrer license">{{ $name }}</a> 许可协议
+        </p>
+        <p class="license-desc">{{ $note }}</p>
+        <p class="license-meta">
+            <span class="license-author">{{ $author }}</span>
+            <span class="license-sep" aria-hidden="true">·</span>
+            <span class="license-date">{{ .Date.Format (site.Params.DateFormat | default "2006-01-02") }}</span>
+            <span class="license-sep" aria-hidden="true">·</span>
+            <a class="license-link" href="{{ .Permalink }}">原文链接 ↗</a>
+        </p>
+    </div>
+</aside>
+{{- end -}}
