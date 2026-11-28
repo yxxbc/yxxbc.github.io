@@ -7,6 +7,7 @@ ShowReadingTime: false
 ShowBreadCrumbs: false
 ShowShareButtons: false
 layout: changelog
+hideLicense: true
 ---
 
 这里记录 Black Cat's Blog 的每一次改动：样式、功能、部署方式，都按时间倒序排列。
