@@ -18,3 +18,7 @@ __pycache__/
 # 本地工具
 .tools/
 .hugo_cache/
+
+# Cloudflare Workers
+.wrangler/
+node_modules/

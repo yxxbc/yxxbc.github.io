@@ -1,4 +1,3 @@
-{{- /* 预连接与引入手写连笔英文草书 (Great Vibes / Alex Brush) + 思源宋体 + JetBrains Mono */ -}}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+{{- /* 字体全部自托管（assets/css/extended/site.css 中的 @font-face），不依赖 Google Fonts */ -}}
+<link rel="preload" href="{{ "fonts/maple-mono-nf-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/maple-mono-nf-bold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
