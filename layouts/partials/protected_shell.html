@@ -1,0 +1,46 @@
+{{- /* 加密文章的解锁外壳。plain=true 表示本次构建内嵌了明文（供封包脚本读取），页面直接展示 */ -}}
+{{- $page := .page -}}
+{{- $plain := .plain -}}
+<div class="protected-shell" id="protected-shell"
+     data-state="{{ cond $plain "plain" "sealed" }}"
+     data-route="{{ $page.RelPermalink }}"
+     data-payload="{{ $page.RelPermalink }}protected-content.plb">
+    <div class="protected-head">
+        <span class="protected-lock" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="11" rx="2.5"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                <circle cx="12" cy="15.5" r="1.2"></circle>
+            </svg>
+        </span>
+        <div class="protected-head-text">
+            <h2>这篇文章已加密</h2>
+            <p>输入密码后由浏览器本地解密，密码与正文都不会上传到服务器。</p>
+            {{- with $page.Param "passwordHint" }}
+            <p class="protected-hint">提示：{{ . }}</p>
+            {{- end }}
+        </div>
+    </div>
+    <form class="protected-form" id="protected-form" autocomplete="off">
+        <input type="password" id="protected-password" name="password" placeholder="输入访问密码"
+            autocomplete="current-password" aria-label="访问密码" required>
+        <button type="submit" id="protected-submit">解锁</button>
+    </form>
+    <p class="protected-status" id="protected-status" role="status" aria-live="polite"></p>
+    <div class="protected-content" id="protected-content">
+        {{- if $plain }}
+        <protected-plaintext>
+            {{- if ($page.Param "ShowToc") }}
+            {{- partial "toc.html" $page }}
+            {{- end }}
+            {{- with $page.Content }}
+            <div class="post-content md-content">
+                {{- if $page.Param "disableAnchoredHeadings" }}{{ . }}{{ else }}{{ partial "anchored_headings.html" . }}{{ end }}
+            </div>
+            {{- end }}
+        </protected-plaintext>
+        {{- end }}
+    </div>
+    <noscript><p class="protected-status">需要启用 JavaScript 才能解锁本文。</p></noscript>
+</div>

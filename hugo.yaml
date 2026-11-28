@@ -75,6 +75,13 @@ params:
   disableThemeToggle: false
   defaultTheme: auto
 
+  # 评论系统（Ecoku 自托管）。填好 serverUrl 后文章底部会出现评论区
+  comments:
+    ecoku:
+      serverUrl: ""
+      siteId: "yxxbc-blog"
+      styleUrl: ""
+
   # 文章底部版权许可卡片
   license:
     name: "CC BY-NC-SA 4.0"

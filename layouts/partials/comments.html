@@ -1,0 +1,18 @@
+{{- /* 评论系统：目前接入 Ecoku（自托管）。未配置 serverUrl 时不渲染任何内容。 */ -}}
+{{- $ecoku := site.Params.comments.ecoku -}}
+{{- if and $ecoku $ecoku.serverUrl (not (.Param "hideComments")) -}}
+<section id="ecoku-comments" class="ecoku-shell"
+    data-ecoku-comments
+    data-server-url="{{ $ecoku.serverUrl }}"
+    data-site-id="{{ $ecoku.siteId | default "blog" }}"
+    data-page-key="{{ .RelPermalink }}"
+    data-page-title="{{ .Title }}"
+    {{- with $ecoku.styleUrl }} data-css-url="{{ . }}"{{ end }}>
+    <div class="ecoku-loader" data-ecoku-loader hidden>
+        <p class="ecoku-loader-status" data-ecoku-status></p>
+        <button class="ecoku-loader-retry" data-ecoku-retry type="button" hidden>重新加载评论</button>
+    </div>
+    <div id="ecoku-mount" data-ecoku-mount></div>
+</section>
+<script src="{{ $ecoku.serverUrl }}/client/ecoku-loader.js" defer></script>
+{{- end -}}

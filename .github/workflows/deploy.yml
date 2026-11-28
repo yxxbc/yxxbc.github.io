@@ -24,7 +24,9 @@ jobs:
           hugo-version: "0.167.0"
           extended: true
       - name: Build site
-        run: hugo --minify
+        run: HUGO_PROTECT_PLAINTEXT=1 hugo --minify
+      - name: Seal protected posts
+        run: node scripts/protect.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

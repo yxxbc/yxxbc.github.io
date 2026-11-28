@@ -60,7 +60,8 @@ Star 涨得最快的几天，恰好也是 Issue 最密集的几天。有人反�
 
 项目完全开源，安装包在 Releases 里按平台提供（macOS 是 universal 版本，Apple 芯片与 Intel 通用）。
 
-- GitHub 仓库：<a href="https://github.com/DownVid/downvid" target="_blank" rel="noopener">DownVid/downvid</a>
+[DownVid/downvid](https://github.com/DownVid/downvid)
+
 - 官网与文档：<a href="https://downvid-coral.vercel.app" target="_blank" rel="noopener">downvid-coral.vercel.app</a>
 - 问题反馈：<a href="https://github.com/DownVid/downvid/issues" target="_blank" rel="noopener">GitHub Issues</a>
 

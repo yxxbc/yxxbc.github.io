@@ -10,3 +10,7 @@
 {{- end -}}
 <script>document.documentElement.dataset.page = "{{ $pageType }}";</script>
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+{{- if .Param "password" }}
+<script defer src="{{ "js/protected.js" | relURL }}"></script>
+{{- end }}
+<script defer src="{{ "js/github-cards.js" | relURL }}"></script>

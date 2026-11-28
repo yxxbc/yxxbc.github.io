@@ -105,7 +105,7 @@
           {{- end }}
         </h2>
       </header>
-      {{- if (ne (.Param "hideSummary") true) }}
+      {{- if and (ne (.Param "hideSummary") true) (not (.Param "password")) }}
       <div class="entry-content">
         <p>{{ with .Description }}{{ . | plainify | htmlUnescape }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}{{ end }}</p>
       </div>

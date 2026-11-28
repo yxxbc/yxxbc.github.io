@@ -24,6 +24,9 @@ hideLicense: true
 - **页脚**：新增本站运行时长计时。
 - **文章**：发布《DownVid 突破 1.7k Star》。
 - **版权**：文章底部新增许可协议卡片（CC BY-NC-SA 4.0），可在 `hugo.yaml` 的 `params.license` 调整。
+- **加密**：文章支持在 front matter 写 `password` 一键加密，构建时自动封包为 `protected-content.plb`。
+- **评论**：接入 Ecoku 评论区（填好自托管地址后启用）。
+- **链接**：GitHub 仓库地址自动渲染为仓库卡片（描述、语言、Star、Fork、协议、更新时间）。
 
 ## 2026-09-28
 

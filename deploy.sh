@@ -14,7 +14,10 @@ command -v hugo >/dev/null || { echo "缺少 hugo，请先安装"; exit 1; }
 command -v wrangler >/dev/null || { echo "缺少 wrangler，请先 npm i -g wrangler"; exit 1; }
 
 echo "==> 构建站点"
-hugo --minify --cleanDestinationDir --baseURL https://yxxbc.bid/
+HUGO_PROTECT_PLAINTEXT=1 hugo --minify --cleanDestinationDir --baseURL https://yxxbc.bid/
+
+echo "==> 封包加密文章（无加密文章时自动跳过）"
+node scripts/protect.mjs
 
 echo "==> 发布到 Cloudflare Workers"
 wrangler deploy
