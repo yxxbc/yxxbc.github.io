@@ -298,7 +298,7 @@ code, pre, kbd, samp {
 }
 
 [data-scrolled="true"] .header-nav {
-    max-width: 470px;
+    max-width: 540px;
     min-height: 40px;
     padding: 4px 18px;
     border-radius: 9999px;
@@ -910,6 +910,11 @@ pre[class*="language-"] {
    移动端响应式微调
    ========================================================================== */
 
+/* 窄屏时把 Logo 缩成小标识（默认隐藏，断点内显示） */
+.logo-short {
+    display: none;
+}
+
 @media (max-width: 720px) {
     .header {
         top: 8px;
@@ -922,7 +927,18 @@ pre[class*="language-"] {
     [data-scrolled="true"] .logo a {
         font-size: 1rem;
     }
+    .logo a {
+        font-size: 1rem;
+        letter-spacing: -0.01em;
+    }
+    .logo-text {
+        display: none;
+    }
+    .logo-short {
+        display: inline;
+    }
     .header-nav {
+        column-gap: 10px;
         padding: 4px 12px;
         border-radius: var(--radius-sm);
     }
@@ -931,8 +947,8 @@ pre[class*="language-"] {
         overflow-x: auto;
     }
     .menu li a {
-        padding: 4px 8px;
-        font-size: 0.85rem;
+        padding: 4px 7px;
+        font-size: 0.8rem;
         white-space: nowrap;
     }
     .home-intro {
@@ -947,37 +963,204 @@ pre[class*="language-"] {
     }
 }
 
-/* 超窄屏：压缩导航，并把 Logo 缩成小标识 */
-.logo-short {
-    display: none;
-}
-
 @media (max-width: 380px) {
-    .header-nav {
-        column-gap: 8px;
-        padding-left: 8px;
-        padding-right: 8px;
-    }
+    .header-nav,
     [data-scrolled="true"] .header-nav {
-        padding: 4px 10px;
+        column-gap: 6px;
+        padding: 4px 8px;
     }
     .logo a,
     [data-scrolled="true"] .logo a {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
-    .logo-text {
-        display: none;
-    }
-    .logo-short {
-        display: inline;
-    }
-    .menu li a {
-        font-size: 0.74rem;
-        padding: 3px 6px;
+    .menu li a,
+    [data-scrolled="true"] .menu li a {
+        font-size: 0.7rem;
+        padding: 3px 4px;
     }
     .theme-toggle,
     [data-scrolled="true"] .theme-toggle {
         width: 24px;
         height: 24px;
     }
+}
+
+/* ==========================================================================
+   首页单屏布局：整页铺满视口，最近文章在固定区域内独立滚动
+   ========================================================================== */
+
+[data-page="home"] body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+}
+
+[data-page="home"] .header {
+    flex: 0 0 auto;
+}
+
+[data-page="home"] .main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+[data-page="home"] .home-intro {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 26px auto 20px;
+}
+
+[data-page="home"] .home-recent {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    margin: 0 auto 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 列表底部渐隐，提示可以在框内继续滚动 */
+[data-page="home"] .home-recent::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    bottom: 11px;
+    height: 30px;
+    background: linear-gradient(to top, var(--entry), transparent);
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    pointer-events: none;
+}
+
+[data-page="home"] .home-recent .post-timeline-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px 16px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 2px 10px rgba(30, 28, 25, 0.02);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+[data-page="home"] .home-recent .post-timeline-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+[data-page="home"] .home-recent .post-timeline-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+[data-page="home"] .home-recent .post-timeline-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 9999px;
+}
+
+[data-page="home"] .home-recent .post-timeline-list::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+}
+
+[data-page="home"] .footer {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 1rem 1rem 1.1rem;
+}
+
+[data-page="home"] .footer-inner {
+    gap: 6px;
+}
+
+[data-page="home"] .post-timeline-list .timeline-items {
+    margin: 0;
+}
+
+/* 移动端：恢复自然页面滚动，避免小屏被锁死 */
+@media (max-width: 720px) {
+    [data-page="home"] body {
+        display: block;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+    [data-page="home"] .main {
+        display: block;
+        overflow: visible;
+    }
+    [data-page="home"] .home-intro {
+        margin: 20px auto 24px;
+    }
+    [data-page="home"] .home-recent {
+        display: block;
+        margin-bottom: 24px;
+    }
+    [data-page="home"] .home-recent::after {
+        display: none;
+    }
+    [data-page="home"] .home-recent .post-timeline-list {
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    [data-page="home"] .footer {
+        padding: 2rem 1rem;
+    }
+}
+
+/* ==========================================================================
+   更新日志页：时间线样式的标题节点
+   ========================================================================== */
+
+[data-page="changelog"] .post-content h2 {
+    position: relative;
+    margin-top: 2rem;
+    padding-left: 24px;
+    border-bottom: none;
+    font-size: 1.2rem;
+}
+
+[data-page="changelog"] .post-content h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+[data-page="changelog"] .post-content h2::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: calc(0.55em + 16px);
+    bottom: -2.1rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--border), transparent);
+}
+
+[data-page="changelog"] .post-content h2:last-of-type::after {
+    display: none;
+}
+
+[data-page="changelog"] .post-content ul {
+    padding-left: 24px;
+}
+
+[data-page="changelog"] .post-content li {
+    margin: 0.45rem 0;
 }

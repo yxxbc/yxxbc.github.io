@@ -1,3 +1,11 @@
 {{- /* 字体全部自托管（assets/css/extended/site.css 中的 @font-face），不依赖 Google Fonts */ -}}
 <link rel="preload" href="{{ "fonts/maple-mono-nf-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/maple-mono-nf-bold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* 页面类型标记，供 CSS 精准控制首页单屏布局 / 更新日志页样式 */ -}}
+{{- $pageType := "page" -}}
+{{- if .IsHome -}}
+  {{- $pageType = "home" -}}
+{{- else if eq .Layout "changelog" -}}
+  {{- $pageType = "changelog" -}}
+{{- end -}}
+<script>document.documentElement.dataset.page = "{{ $pageType }}";</script>
