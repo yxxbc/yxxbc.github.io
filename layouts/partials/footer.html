@@ -5,6 +5,10 @@
             <span>&copy; {{ now.Year }} <a href="{{ "" | relLangURL }}">{{ site.Title }}</a></span>
             <span>&nbsp;·&nbsp;Powered by Hugo & PaperMod</span>
         </div>
+        <div class="footer-uptime" id="site-uptime" data-start="{{ site.Params.siteStartDate | default "2026-09-20T00:00:00+08:00" }}">
+            <span class="uptime-label">本站已运行</span>
+            <span class="uptime-value">—</span>
+        </div>
     </div>
 </footer>
 {{- end }}
@@ -72,6 +76,30 @@
             }
         }, { passive: true });
         updateScroll();
+    })();
+
+    // 页脚站点运行时长（按 +08:00 基准计时，不受访客时区影响）
+    (function() {
+        const el = document.getElementById("site-uptime");
+        if (!el) return;
+        const value = el.querySelector(".uptime-value");
+        const start = new Date(el.dataset.start).getTime();
+        const pad = (n) => String(n).padStart(2, "0");
+        const tick = function() {
+            const ms = Date.now() - start;
+            if (!isFinite(ms) || ms < 0) {
+                value.textContent = "刚刚上线";
+                return;
+            }
+            const total = Math.floor(ms / 1000);
+            const days = Math.floor(total / 86400);
+            const hours = Math.floor((total % 86400) / 3600);
+            const minutes = Math.floor((total % 3600) / 60);
+            const seconds = total % 60;
+            value.textContent = days + " 天 " + pad(hours) + " 时 " + pad(minutes) + " 分 " + pad(seconds) + " 秒";
+        };
+        tick();
+        setInterval(tick, 1000);
     })();
 </script>
 

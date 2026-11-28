@@ -45,6 +45,8 @@ params:
   socialIcons:
     - name: github
       url: https://github.com/yxxbc
+    - name: bilibili
+      url: https://space.bilibili.com/1198508132
     - name: rss
       url: /rss.xml
 
@@ -58,8 +60,11 @@ params:
     favicon: /favicon.png
     favicon16x16: /favicon.png
     favicon32x32: /favicon.png
-    apple_touch_icon: /favicon.png
+    apple_touch_icon: /apple-touch-icon.png
   description: "Black Cat 的个人博客，记录技术折腾与日常思考。"
+
+  # 站点上线时间（用于页脚运行时长，按 +08:00 计算）
+  siteStartDate: "2026-09-20T00:00:00+08:00"
 
   DateFormat: "2006年01月02日"
 
